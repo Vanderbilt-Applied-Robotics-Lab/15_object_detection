@@ -1,0 +1,19 @@
+## Main launch file for takehome assignment 15
+# Applied Robotics
+
+launch:
+    - arg:
+        name: 'color'
+        default: 'blue'
+
+    - node:
+        pkg: usb_cam
+        exec: usb_cam_node_exe
+        args: '--ros-args -p video_device:=/dev/video7 -p image_width:=1280 -p image_height:=720 -p framerate:=30.0 -p pixel_format:=mjpeg2rgb'
+
+    
+    - node:
+        pkg: 'object_detector'
+        exec: 'object_detector'
+        name: 'object_detector'
+        args: '$(var color)'
