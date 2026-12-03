@@ -46,7 +46,7 @@ void ObjectDetector::imageCallback(sensor_msgs::msg::Image::SharedPtr msg)
         // Check if contours were found
         if (contours.size() == 0) // No contours found
         {
-            // RCLCPP_INFO(this->get_logger(), "No object found");
+            RCLCPP_INFO(this->get_logger(), "No object found");
         }
         else
         {
@@ -64,7 +64,7 @@ void ObjectDetector::imageCallback(sensor_msgs::msg::Image::SharedPtr msg)
             
             if (max_area < 500) // filter out small contours
             {
-                // RCLCPP_INFO(this->get_logger(), "No object found");
+                RCLCPP_INFO(this->get_logger(), "No object found");
             }
             else 
             {
@@ -89,7 +89,7 @@ void ObjectDetector::imageCallback(sensor_msgs::msg::Image::SharedPtr msg)
                         20,
                         2);
                     
-                    // RCLCPP_INFO(this->get_logger(), "Found puck at u = %0.2f px, v = %0.2f px", u, v);
+                    RCLCPP_INFO(this->get_logger(), "Found puck at u = %0.2f px, v = %0.2f px", u, v);
                 }
             }
         }
