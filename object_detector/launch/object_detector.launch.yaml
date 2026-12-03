@@ -6,10 +6,14 @@ launch:
         name: 'color'
         default: 'blue'
 
+    - arg: 
+        name: video_device
+        default: '/dev/video2'
+
     - node:
         pkg: usb_cam
         exec: usb_cam_node_exe
-        args: '--ros-args -p video_device:=/dev/video7 -p image_width:=1280 -p image_height:=720 -p framerate:=30.0 -p pixel_format:=mjpeg2rgb'
+        args: '--ros-args -p video_device:=$(var video_device) -p image_width:=1280 -p image_height:=720 -p framerate:=30.0 -p pixel_format:=mjpeg2rgb'
 
     
     - node:
